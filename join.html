@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join my Tool Escape room</title>
+<meta property="og:title" content="Join my Tool Escape room!">
+<meta property="og:description" content="Tap to race me up the tower.">
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: #2b2117; color: #f6ead2; font-family: system-ui, sans-serif; text-align: center; }
+  .card { padding: 32px 24px; max-width: 360px; }
+  h1 { font-size: 26px; margin: 0 0 8px; }
+  .code { font-size: 44px; font-weight: 800; letter-spacing: 8px; color: #ffd34d; margin: 18px 0; }
+  a.btn { display: block; margin: 14px 0; padding: 16px; border-radius: 14px; font-size: 20px; font-weight: 700;
+          text-decoration: none; background: #6fbf3a; color: #1b1208; }
+  a.store { background: #f6ead2; }
+  p { opacity: .85; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Join my Tool Escape room!</h1>
+  <div class="code" id="code">-----</div>
+  <a class="btn" id="open" href="#">OPEN IN TOOL ESCAPE</a>
+  <a class="btn store" id="store" href="https://play.google.com/store/apps/details?id=com.leogames.toolescape">GET THE GAME</a>
+  <p>No game yet? Install it, open MULTIPLAYER &gt; JOIN ROOM and type the code above.</p>
+</div>
+<script>
+  // Tool Escape v358: opens the game straight in the friend's room (toolescape://join/CODE, read by scripts/mp.gd).
+  var STORE = "https://play.google.com/store/apps/details?id=com.leogames.toolescape";
+  var m = /[?&]code=([A-Za-z0-9]{5})/.exec(location.search);
+  var code = m ? m[1].toUpperCase() : "";
+  var open = document.getElementById("open");
+  if (code) {
+    document.getElementById("code").textContent = code;
+    var isAndroid = /Android/i.test(navigator.userAgent);
+    var url = isAndroid
+      ? "intent://join/" + code + "#Intent;scheme=toolescape;package=com.leogames.toolescape;S.browser_fallback_url=" + encodeURIComponent(STORE) + ";end"
+      : "toolescape://join/" + code;
+    open.href = url;
+    if (isAndroid) { setTimeout(function () { location.href = url; }, 300); }
+  } else {
+    open.style.display = "none";
+    document.getElementById("code").textContent = "";
+  }
+</script>
+</body>
+</html>
