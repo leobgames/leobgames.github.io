@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Climb with me in Tool Escape</title>
+<meta name="description" content="Your friend invited you to Tool Escape: climb the jungle tower with Tool the cat.">
+<!-- the picture WhatsApp / Telegram / Facebook show when the link is shared (must be a full address) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://leobgames.github.io/invite.html">
+<meta property="og:title" content="Climb with me in Tool Escape!">
+<meta property="og:description" content="Get the game and type my invite code.">
+<meta property="og:image" content="https://leobgames.github.io/invite_img/share.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b2117">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; color: #f6ead2; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; text-align: center;
+         background: #2b2117 url("invite_img/bg.jpg") center top / cover fixed; }
+  .shade { min-height: 100vh; background: linear-gradient(180deg, rgba(43,33,23,.35) 0%, rgba(43,33,23,.88) 34%, rgba(43,33,23,.96) 100%);
+           padding: 18px 0 40px; }
+  .wrap { max-width: 420px; margin: 0 auto; padding: 0 20px; }
+  .logo { width: 82%; max-width: 330px; height: auto; display: block; margin: 0 auto 4px; filter: drop-shadow(0 6px 14px rgba(0,0,0,.45)); }
+  h1 { font-size: 25px; margin: 6px 0 4px; }
+  .sub { margin: 0 0 16px; opacity: .9; line-height: 1.4; }
+  .codebox { background: rgba(0,0,0,.45); border: 2px solid #d8a64a; border-radius: 16px; padding: 10px 12px 14px; margin: 0 0 14px; }
+  .codebox span { font-size: 13px; letter-spacing: 2px; color: #d8a64a; font-weight: 700; }
+  .code { font-size: 42px; font-weight: 800; letter-spacing: 8px; color: #ffd34d; margin-top: 2px; }
+  a.btn { display: block; margin: 12px 0; padding: 16px; border-radius: 14px; font-size: 20px; font-weight: 700;
+          text-decoration: none; background: #6fbf3a; color: #1b1208; box-shadow: 0 4px 0 #3f7a1e; }
+  a.store { background: #f6ead2; box-shadow: 0 4px 0 #b9a77f; }
+  .hint { font-size: 14px; opacity: .8; line-height: 1.45; margin: 4px 0 22px; }
+  h2 { font-size: 20px; margin: 22px 0 10px; color: #ffd34d; }
+  .shots { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 20px 10px; margin: 0 -20px;
+           -webkit-overflow-scrolling: touch; }
+  .shots img { width: 46%; min-width: 160px; max-width: 200px; aspect-ratio: 9 / 16; height: auto; border-radius: 14px; scroll-snap-align: center;
+               border: 2px solid rgba(216,166,74,.7); box-shadow: 0 6px 16px rgba(0,0,0,.5); flex: none; }
+  .rides { display: flex; gap: 12px; justify-content: center; }
+  .ride { flex: 1; background: rgba(0,0,0,.4); border: 2px solid rgba(216,166,74,.6); border-radius: 14px; padding: 10px 6px 12px; }
+  .ride img { width: 100%; max-width: 150px; height: 74px; object-fit: contain; }
+  .ride b { display: block; font-size: 16px; margin-top: 4px; }
+  .ride small { color: #ffd34d; font-weight: 700; }
+  .foot { font-size: 12px; opacity: .55; margin-top: 26px; }
+</style>
+</head>
+<body>
+<div class="shade">
+<div class="wrap">
+  <img class="logo" src="invite_img/logo.webp" alt="Tool Escape" width="560" height="372">
+  <h1>Your friend invited you!</h1>
+  <p class="sub">Climb the jungle tower with Tool the cat. Wall-jump, build combos, beat your best floor.</p>
+  <div class="codebox" id="codebox"><span>INVITE CODE</span><div class="code" id="code">------</div></div>
+  <a class="btn store" id="store" href="https://play.google.com/store/apps/details?id=com.leogames.toolescape">GET THE GAME</a>
+  <a class="btn" id="open" href="#">OPEN IN TOOL ESCAPE</a>
+  <p class="hint">Install the game, then come back and tap OPEN IN TOOL ESCAPE, or tap INVITE in the game and type the code.</p>
+</div>
+
+  <div class="shots" aria-label="Pictures from the game">
+    <img src="invite_img/shot1.webp" alt="Climbing over lava" loading="lazy" width="360" height="640">
+    <img src="invite_img/shot2.webp" alt="Climbing in the jungle" loading="lazy" width="360" height="640">
+    <img src="invite_img/shot3.webp" alt="A coin box bursting" loading="lazy" width="360" height="640">
+    <img src="invite_img/shot4.webp" alt="New best floor" loading="lazy" width="360" height="640">
+  </div>
+
+<div class="wrap">
+  <h2>Invite your friends too</h2>
+  <div class="rides">
+    <div class="ride"><img src="invite_img/skateboard.webp" alt="Skateboard" loading="lazy"><b>Skateboard</b><small>1 friend</small></div>
+    <div class="ride"><img src="invite_img/hoverboard.webp" alt="Hoverboard" loading="lazy"><b>Hoverboard</b><small>5 friends</small></div>
+  </div>
+  <p class="hint" style="margin-top:10px">A friend counts once they reach floor 50.</p>
+  <p class="foot">Tool Escape by Leo Games</p>
+</div>
+</div>
+<script>
+  // Tool Escape v380/v381: opens the game's INVITE window with the code typed in (toolescape://invite/CODE, read by scripts/mp.gd).
+  // Upload this file next to join.html on leobgames.github.io, and the invite_img folder next to it.
+  var STORE = "https://play.google.com/store/apps/details?id=com.leogames.toolescape";
+  var m = /[?&]code=([A-Za-z0-9]{6})/.exec(location.search);
+  var code = m ? m[1].toUpperCase() : "";
+  var open = document.getElementById("open");
+  if (code) {
+    document.getElementById("code").textContent = code;
+    var isAndroid = /Android/i.test(navigator.userAgent);
+    open.href = isAndroid
+      ? "intent://invite/" + code + "#Intent;scheme=toolescape;package=com.leogames.toolescape;S.browser_fallback_url=" + encodeURIComponent(STORE) + ";end"
+      : "toolescape://invite/" + code;
+  } else {
+    open.style.display = "none";
+    document.getElementById("codebox").style.display = "none";
+  }
+</script>
+</body>
+</html>
