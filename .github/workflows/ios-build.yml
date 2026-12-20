@@ -1,0 +1,101 @@
+# Tool Escape - iOS cloud build (no Mac needed). Put this file in the game's GitHub repo at:
+#   .github/workflows/ios-build.yml
+# Run it from GitHub: Actions tab > "iOS build" > Run workflow.
+#
+# THE PROJECT COMES FROM A RELEASE (easy from a phone): Releases > Draft a new release > tag e.g. v-465 > attach the project zip
+# (tool-escape-v-465.zip, any size up to 2 GB) > Publish. The build takes the zip of the LATEST release, or of the tag typed in when running it.
+# Keep the repo PRIVATE: the zip holds google-services.json and the whole game.
+#
+# STAGE 1 (now, no Apple account needed): exports the Xcode project from Godot and compiles it for iPhone WITHOUT signing.
+#   It proves the game builds for iOS. The result cannot be installed on a phone.
+# STAGE 2 (after the Apple Developer account): signing + upload to TestFlight. Added in a later version, using these
+#   repo secrets (Settings > Secrets and variables > Actions): APPLE_TEAM_ID, IOS_CERT_P12_BASE64, IOS_CERT_PASSWORD,
+#   IOS_PROFILE_BASE64, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8.
+
+name: iOS build
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag with the project zip (empty = the latest release)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: "4.8"
+  GODOT_TAG: "4.8-stable"
+  PRESET: "iOS (App Store)"
+
+jobs:
+  ios-unsigned:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - name: Get the project zip from the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          mkdir -p dl
+          if [ -n "$TAG" ]; then
+            gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "*.zip" --dir dl
+          else
+            gh release download --repo "$GITHUB_REPOSITORY" --pattern "*.zip" --dir dl
+          fi
+          ls -la dl
+          ZIP=$(ls dl/*.zip | head -1)
+          mkdir -p game
+          unzip -q "$ZIP" -d game
+          # the zip may hold the project directly or inside one folder: find project.godot
+          PROJ=$(dirname "$(find game -maxdepth 3 -name project.godot | head -1)")
+          echo "Project folder: $PROJ"
+          shopt -s dotglob
+          mv "$PROJ"/* .
+
+      - name: Download Godot + export templates
+        run: |
+          curl -sSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_TAG}/Godot_v${GODOT_TAG}_macos.universal.zip"
+          unzip -q godot.zip
+          curl -sSL -o templates.tpz "https://github.com/godotengine/godot/releases/download/${GODOT_TAG}/Godot_v${GODOT_TAG}_export_templates.tpz"
+          TDIR="$HOME/Library/Application Support/Godot/export_templates/${GODOT_VERSION}.stable"
+          mkdir -p "$TDIR"
+          unzip -q templates.tpz -d tpl
+          mv tpl/templates/* "$TDIR/"
+          echo "GODOT=$PWD/Godot.app/Contents/MacOS/Godot" >> $GITHUB_ENV
+
+      - name: Stage 1 settings (Xcode project only, placeholder team id)
+        run: |
+          # only inside this cloud run: export the Xcode project instead of a signed .ipa
+          sed -i '' 's/^application\/export_project_only=false/application\/export_project_only=true/' export_presets.cfg
+          sed -i '' 's/^application\/app_store_team_id=""/application\/app_store_team_id="ABCDE12345"/' export_presets.cfg
+
+      - name: Import the project
+        run: |
+          "$GODOT" --headless --import --path . || true
+          "$GODOT" --headless --import --path .
+
+      - name: Export the Xcode project
+        run: |
+          mkdir -p build/ios
+          "$GODOT" --headless --path . --export-release "$PRESET" build/ios/ToolEscape.ipa 2>&1 | tee export.log
+          ls -la build/ios
+
+      - name: Compile for iPhone (no signing)
+        run: |
+          cd build/ios
+          xcodebuild -list -project ToolEscape.xcodeproj
+          xcodebuild -project ToolEscape.xcodeproj -scheme ToolEscape -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tail -80
+
+      - name: Keep the logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-build-logs
+          path: export.log
